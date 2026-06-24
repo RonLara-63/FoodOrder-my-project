@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Order Form</title>
+  <style>
+    /* Reset & Base Styles */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a1a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Card Wrapper */
+    .form-container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    /* Accent Top Bar (Google Forms Style) */
+    .form-header-accent {
+      height: 10px;
+      background: linear-gradient(90deg, #6366f1, #4f46e5);
+    }
+
+    /* Form Content Padding */
+    form {
+      padding: 32px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #312e81;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      color: #64748b;
+      margin-bottom: 24px;
+    }
+
+    /* Form Groups */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label.section-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #334155;
+    }
+
+    /* Inputs, Select, Textarea */
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: #1e293b;
+      transition: all 0.2s ease;
+      outline: none;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      background-color: #fff;
+      border-color: #6366f1;
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+    }
+
+    /* Custom Fieldset/Radio Grid Layout */
+    fieldset {
+      border: none;
+      margin-bottom: 20px;
+    }
+    
+    legend {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: #334155;
+    }
+
+    .radio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .radio-label {
+      display: flex;
+      align-items: center;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: #475569;
+      transition: all 0.2s ease;
+    }
+
+    .radio-label input[type="radio"] {
+      margin-right: 10px;
+      accent-color: #6366f1;
+      width: 16px;
+      height: 16px;
+    }
+
+    .radio-label:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    /* Highlights row when radio inside is checked */
+    .radio-label:has(input:checked) {
+      background: #eef2ff;
+      border-color: #6366f1;
+      color: #4f46e5;
+    }
+
+    /* Submit Button */
+    button[type="submit"] {
+      width: 100%;
+      padding: 14px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.1s ease;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    }
+
+    button[type="submit"]:hover {
+      background: #4338ca;
+    }
+
+    button[type="submit"]:active {
+      transform: scale(0.99);
+    }
+    
+    textarea {
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <div class="form-header-accent"></div>
+  
+  <form id="googleForm">
+    <h2>Place Your Order</h2>
+    <p class="subtitle">Fill out the quick form details below to get started.</p>
+
+    <div class="form-group">
+      <label class="section-label" for="order">Order Item</label>
+      <input type="text" name="order" id="order" placeholder="e.g., Cheeseburger Combo" required>
+    </div>
+
+    <div class="form-group">
+      <label class="section-label" for="claim">Claim Type</label>
+      <select name="claim" id="claim">
+        <option value="Delivery">Delivery</option>
+        <option value="Pickup">Pickup</option>
+      </select>
+    </div>
+
+    <fieldset>
+      <legend>Add-ons</legend>
+      <div class="radio-grid">
+        <label class="radio-label"><input type="radio" name="addons" value="Fries"> Fries</label>
+        <label class="radio-label"><input type="radio" name="addons" value="Ice Cream"> Ice Cream</label>
+        <label class="radio-label"><input type="radio" name="addons" value="Softdrinks"> Softdrinks</label>
+        <label class="radio-label"><input type="radio" name="addons" value="None" checked> None</label>
+      </div>
+    </fieldset>
+
+    <div class="form-group">
+      <label class="section-label" for="ammount">Special Notes / Quantity</label>
+      <textarea name="ammount" id="ammount" rows="3" placeholder="Any specific requests or amounts..."></textarea>
+    </div>
+
+    <button type="submit">Submit Order</button>
+  </form>
+</div>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbz-4qfYMdpf84aNimbMS4_F-kYHXDkCiq2o0qSo0kbCKbmGB2jfE4ExxA27Zc9bc9IKXg/exec';
+  const form = document.getElementById('googleForm');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    
+    // Quick visual feedback on button text
+    const btn = form.querySelector('button[type="submit"]');
+    const originalText = btn.innerText;
+    btn.innerText = "Submitting...";
+    btn.disabled = true;
+
+    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
+      .then(response => {
+        alert("Form submitted successfully!");
+        form.reset();
+      })
+      .catch(error => alert('Error: ' + error.message))
+      .finally(() => {
+        btn.innerText = originalText;
+        btn.disabled = false;
+      });
+  });
+</script>
+
+</body>
+</html>
